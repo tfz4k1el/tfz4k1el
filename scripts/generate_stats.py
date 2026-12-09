@@ -126,18 +126,18 @@ def render_svg(user: dict) -> str:
     now_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     lang_rows = []
-    bar_width = 210
+    bar_width = 204
     for i, (name, info) in enumerate(top_langs):
         pct = (info["size"] / total_bytes) * 100.0
         fill_w = max(4.0, (pct / 100.0) * bar_width)
-        y = 74 + i * 24
+        y = 66 + i * 24
         safe_name = html.escape(name)
         color = html.escape(info["color"])
         lang_rows.append(
             f'<text x="478" y="{y}" class="mono label">{safe_name}</text>'
-            f'<rect x="590" y="{y - 10}" width="{bar_width}" height="10" rx="2" fill="#1a1d29"/>'
-            f'<rect x="590" y="{y - 10}" width="{fill_w:.1f}" height="10" rx="2" fill="{color}"/>'
-            f'<text x="872" y="{y}" text-anchor="end" class="mono pct">{pct:4.1f}%</text>'
+            f'<rect x="594" y="{y - 10}" width="{bar_width}" height="10" fill="#1a1d29"/>'
+            f'<rect x="594" y="{y - 10}" width="{fill_w:.1f}" height="10" fill="{color}"/>'
+            f'<text x="880" y="{y}" text-anchor="end" class="mono pct">{pct:4.1f}%</text>'
         )
 
     # Mini 28-day activity sparkbar at bottom left
@@ -146,7 +146,7 @@ def render_svg(user: dict) -> str:
     spark_rects = []
     for i, day in enumerate(recent_28):
         count = day["contributionCount"]
-        x = 28 + i * 14
+        x = 20 + i * 14.3
         if count == 0:
             fill = "#1a1d29"
         elif count <= max_day * 0.33:
@@ -155,7 +155,7 @@ def render_svg(user: dict) -> str:
             fill = "#7aa2f7"
         else:
             fill = "#f34951"
-        spark_rects.append(f'<rect x="{x}" y="198" width="10" height="10" rx="2" fill="{fill}"/>')
+        spark_rects.append(f'<rect x="{x:.1f}" y="190" width="10" height="10" fill="{fill}"/>')
 
     stat_items = [
         ("commits (1y)", f"{commits:,}", "#f34951"),
@@ -167,14 +167,14 @@ def render_svg(user: dict) -> str:
     ]
     stat_rows = []
     for i, (label, val, col) in enumerate(stat_items):
-        y = 74 + i * 20
+        y = 66 + i * 20
         stat_rows.append(
-            f'<text x="28" y="{y}" class="mono dim">│</text>'
-            f'<text x="44" y="{y}" class="mono label">{html.escape(label)}</text>'
-            f'<text x="418" y="{y}" text-anchor="end" class="mono val" fill="{col}">{html.escape(val)}</text>'
+            f'<text x="20" y="{y}" class="mono dim">│</text>'
+            f'<text x="36" y="{y}" class="mono label">{html.escape(label)}</text>'
+            f'<text x="422" y="{y}" text-anchor="end" class="mono val" fill="{col}">{html.escape(val)}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="242" viewBox="0 0 900 242" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="218" viewBox="0 0 900 218" fill="none">
   <defs>
     <style>
       .mono {{ font-family: 'Hack', 'JetBrains Mono', 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }}
@@ -188,24 +188,22 @@ def render_svg(user: dict) -> str:
     </style>
   </defs>
 
-  <rect x="1" y="1" width="898" height="240" rx="10" fill="#0b0c10" stroke="#262938" stroke-width="1.5"/>
-
   <!-- Left Pane: Git Telemetry -->
-  <rect x="14" y="14" width="426" height="214" rx="8" fill="#0f1118" stroke="#1f2335" stroke-width="1"/>
-  <text x="28" y="38" class="mono pane-title">$ git log --shortstat</text>
-  <text x="424" y="38" text-anchor="end" class="mono pane-sub">@{html.escape(USERNAME)}</text>
-  <line x1="28" y1="48" x2="424" y2="48" stroke="#1f2335" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="441" height="217" fill="#0f1118" stroke="#1f2335" stroke-width="1"/>
+  <text x="20" y="28" class="mono pane-title">$ git log --shortstat</text>
+  <text x="422" y="28" text-anchor="end" class="mono pane-sub">@{html.escape(USERNAME)}</text>
+  <line x1="20" y1="38" x2="422" y2="38" stroke="#1f2335" stroke-width="1"/>
   {"".join(stat_rows)}
-  <text x="28" y="191" class="mono foot">28-day pulse</text>
+  <text x="20" y="182" class="mono foot">28-day pulse</text>
   {"".join(spark_rects)}
 
   <!-- Right Pane: Language Breakdown -->
-  <rect x="454" y="14" width="432" height="214" rx="8" fill="#0f1118" stroke="#1f2335" stroke-width="1"/>
-  <text x="470" y="38" class="mono pane-title">$ tokei --sort bytes</text>
-  <text x="872" y="38" text-anchor="end" class="mono pane-sub">top languages</text>
-  <line x1="470" y1="48" x2="872" y2="48" stroke="#1f2335" stroke-width="1"/>
+  <rect x="458.5" y="0.5" width="441" height="217" fill="#0f1118" stroke="#1f2335" stroke-width="1"/>
+  <text x="478" y="28" class="mono pane-title">$ tokei --sort bytes</text>
+  <text x="880" y="28" text-anchor="end" class="mono pane-sub">top languages</text>
+  <line x1="478" y1="38" x2="880" y2="38" stroke="#1f2335" stroke-width="1"/>
   {"".join(lang_rows)}
-  <text x="872" y="216" text-anchor="end" class="mono foot">synced {now_str}</text>
+  <text x="880" y="206" text-anchor="end" class="mono foot">synced {now_str}</text>
 </svg>
 """
 
