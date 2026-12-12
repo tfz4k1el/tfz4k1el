@@ -38,12 +38,11 @@ I'm **Hafiz Yoosuf** — a UI/UX designer and motion artist studying engineering
 
 | Project | Stack | What it is |
 | :--- | :--- | :--- |
-| **[ester](https://github.com/tfz4k1el/ester)** | `Kotlin` `Android` | Zero-animation, widget-focused home launcher for Onyx Boox e-ink tablets with KOReader/NeoReader sync & reading analytics |
-| **[ink-home](https://github.com/tfz4k1el/ink-home)** | `Java` `Android` | Calm, reading-first home screen designed for e-ink Android tablets |
 | **[sleep-overlay](https://github.com/tfz4k1el/sleep-overlay)** | `Java` `Android` | Global transparent PNG sleep-screen overlay for Android 11+ Boox e-ink devices |
-| **[portfolio-new](https://github.com/tfz4k1el/portfolio-new)** | `React 19` `Vite` | OLED dark-mode portfolio with drift physics, WebM motion showcases & Last.fm telemetry ([z4ffy.vercel.app](https://z4ffy.vercel.app)) |
-| **[phii](https://github.com/tfz4k1el/phii)** | `JavaScript` `Web` | A non-competitive creative space built for artists and designers ([phii-topaz.vercel.app](https://phii-topaz.vercel.app)) |
-| **[hyprland-dotfiles](https://github.com/tfz4k1el/hyprland-dotfiles)** | `Shell` `Arch` | Arch Linux + Hyprland rice — kitty, waybar, starship, fastfetch, rofi, swaync, nvim & zed |
+| **[ester](https://github.com/tfz4k1el/ester)** | `Kotlin` `Android` | Zero-animation, widget-focused home launcher for Onyx Boox e-ink tablets with KOReader/NeoReader sync & reading analytics |
+| **[phii](https://github.com/tfz4k1el/phii)** | `React 19` `Vite` | A non-competitive creative space built for artists and designers ([phii-topaz.vercel.app](https://phii-topaz.vercel.app)) |
+| **[Toggr-App](https://github.com/tfz4k1el/Toggr-App)** *(private)* | `HTML` `UI Kit` | iOS application designed for seamless on-demand clothing curation, native reserving, and instant style rotations |
+| **[Pixel-Art-webpage](https://github.com/tfz4k1el/Pixel-Art-webpage)** | `JavaScript` `Web` | Interactive 2D pixel art web experience ([hbd-smithaa.vercel.app](https://hbd-smithaa.vercel.app)) |
 
 ---
 
